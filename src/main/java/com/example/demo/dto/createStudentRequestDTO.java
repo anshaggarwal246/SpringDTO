@@ -1,6 +1,6 @@
 package com.example.demo.dto;
 
-public class StudentRequestDTO {
+public class createStudentRequestDTO {
     private String name;
     private int age;
     private String email;
