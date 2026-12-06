@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.createStudentRequestDTO;
+import com.example.demo.dto.createStudentResponseDto;
 import com.example.demo.entity.Student;
 import com.example.demo.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,8 +24,12 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
-        Student createdStudent = studentService.createStudent(student);
+    public ResponseEntity<createStudentResponseDto> createStudent(@RequestBody createStudentRequestDTO studentRequestDTO) {
+
+        //curretly student service will handle the mapping
+        //later we create the seprate classes
+        createStudentResponseDto createdStudent = studentService.createStudent(studentRequestDTO);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
     }
 

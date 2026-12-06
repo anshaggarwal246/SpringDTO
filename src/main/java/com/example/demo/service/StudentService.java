@@ -1,10 +1,13 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.createStudentRequestDTO;
+import com.example.demo.dto.createStudentResponseDto;
 import com.example.demo.entity.Student;
 import com.example.demo.repository.StudentRepository;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,13 +20,15 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    public Student createStudent(Student studentReq) {
+    public createStudentResponseDto createStudent(createStudentRequestDTO studentRequestDTO) {
         //business logic
 
-        //by default it should be false no matter if someone passes it in body or not
-        studentReq.setDeleted(false);
-        Student Resp = studentRepository.save(studentReq);
-        return Resp;
+        //currently handling maping in service later on it will be inside in mapping class
+        Student student = mapToEntity(studentRequestDTO);
+
+        Student studentResp = studentRepository.save(student);
+
+        return maptoDto(studentResp);
 
     }
 
@@ -76,6 +81,40 @@ public class StudentService {
         studentRepository.save(studentToSave);
 
         return true;
+    }
+
+    private Student mapToEntity(createStudentRequestDTO studentRequestDTO){
+        Student student = new Student();
+
+        student.setName(studentRequestDTO.getName());
+        student.setAge(studentRequestDTO.getAge());
+        student.setEmail(studentRequestDTO.getEmail());
+        student.setRollNo(studentRequestDTO.getRollNo());
+        student.setSubject(studentRequestDTO.getSubject());
+
+        student.setCreatedAt(LocalDateTime.now());
+        student.setUpdatedAt(LocalDateTime.now());
+        student.setDeleted(false);
+
+        return student;
+    }
+
+    private createStudentResponseDto maptoDto(Student student){
+        createStudentResponseDto responseDto = new createStudentResponseDto();
+
+        responseDto.setId(student.getId());
+        responseDto.setName(student.getName());
+        responseDto.setAge(student.getAge());
+        responseDto.setEmail(student.getEmail());
+        responseDto.setRollNo(student.getRollNo());
+        responseDto.setSubject(student.getSubject());
+
+        responseDto.setCreatedAt(student.getCreatedAt());
+        responseDto.setUpdatedAt(student.getUpdatedAt());
+        responseDto.setMessage("Message saved");
+
+        return responseDto;
+
     }
 
 }
