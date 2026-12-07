@@ -2,6 +2,8 @@ package com.example.demo.controller;
 
 import com.example.demo.dto.createStudentRequestDTO;
 import com.example.demo.dto.createStudentResponseDto;
+import com.example.demo.dto.updateStudentRequestDto;
+import com.example.demo.dto.updateStudentResponseDto;
 import com.example.demo.entity.Student;
 import com.example.demo.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,11 +57,11 @@ public class StudentController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Student> updateStudent(@RequestParam Long id,
-                                                 @RequestBody Student student) {
-        Student studentResp = studentService.updateStudent(id, student);
-        return ResponseEntity.ok(studentResp);
+    public ResponseEntity<updateStudentResponseDto> updateStudent(@RequestParam Long id,
+                                                                  @RequestBody updateStudentRequestDto student) {
+        updateStudentResponseDto studentResp = studentService.updateStudent(id, student);
 
+        return ResponseEntity.ok(studentResp);
     }
 
     @DeleteMapping("/delete")
