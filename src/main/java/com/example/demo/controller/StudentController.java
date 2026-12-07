@@ -6,6 +6,7 @@ import com.example.demo.dto.updateStudentRequestDto;
 import com.example.demo.dto.updateStudentResponseDto;
 import com.example.demo.entity.Student;
 import com.example.demo.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,7 +27,7 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<createStudentResponseDto> createStudent(@RequestBody createStudentRequestDTO studentRequestDTO) {
+    public ResponseEntity<createStudentResponseDto> createStudent(@RequestBody @Valid createStudentRequestDTO studentRequestDTO) {
 
         //curretly student service will handle the mapping
         //later we create the seprate classes

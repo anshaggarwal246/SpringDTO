@@ -1,8 +1,23 @@
 package com.example.demo.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class createStudentRequestDTO {
+
+    //there are more of them to explore
+
+    //in order to use these messages we need to to use exception handling
+    @NotBlank(message = "name cannot be empty or null")
+    @Size(min = 2, max = 50, message = "student name must be with in the limit")
     private String name;
-    private int age;
+
+    @NotNull(message = "age is required")
+    @Min(value = 18)
+    private Integer age;
+
     private String email;
     private int rollNo;
     private String subject;
