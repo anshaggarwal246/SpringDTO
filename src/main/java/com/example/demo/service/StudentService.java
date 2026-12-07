@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,9 +42,15 @@ public class StudentService {
         return maptoDto(studentResp.get());
     }
 
-    public List<Student> getAllStudent() {
+    public List<createStudentResponseDto> getAllStudent() {
         List<Student> studentList = studentRepository.findByDeletedIsFalse();
-        return studentList;
+
+        List<createStudentResponseDto> responseList = new ArrayList<>();
+        for(int i = 0;i < studentList.size();i++){
+            responseList.add(maptoDto(studentList.get(i)));
+        }
+
+        return responseList;
 
     }
 

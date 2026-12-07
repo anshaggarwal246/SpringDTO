@@ -48,8 +48,8 @@ public class StudentController {
     }
 
     @GetMapping("/getAll")
-    public ResponseEntity<List<Student>> getAllStudent() {
-        List<Student> studentList = studentService.getAllStudent();
+    public ResponseEntity<List<createStudentResponseDto>> getAllStudent() {
+        List<createStudentResponseDto> studentList = studentService.getAllStudent();
 
         if (studentList.isEmpty()) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(studentList);
