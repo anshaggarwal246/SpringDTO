@@ -34,10 +34,11 @@ public class StudentService {
 
     }
 
-    public Optional<Student> getStudent(Long id) {
+    public createStudentResponseDto getStudent(Long id) {
         Optional<Student> studentResp = studentRepository.findByIdAndDeletedIsFalse(id);
+        if(studentResp.isEmpty()) return null;
 
-        return studentResp;
+        return maptoDto(studentResp.get());
     }
 
     public List<Student> getAllStudent() {

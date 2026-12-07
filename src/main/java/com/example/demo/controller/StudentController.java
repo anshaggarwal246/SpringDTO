@@ -39,12 +39,12 @@ public class StudentController {
     //but the thing in request para is that the variable name sending and receiving should be same
 
     @GetMapping("/get")
-    public ResponseEntity<Student> getStudent(@RequestParam Long id) {
-        Optional<Student> studentResp = studentService.getStudent(id);
+    public ResponseEntity<createStudentResponseDto> getStudent(@RequestParam Long id) {
+        createStudentResponseDto studentResp = studentService.getStudent(id);
 
-        if (!studentResp.isPresent()) return ResponseEntity.notFound().build();
-
-        return ResponseEntity.ok(studentResp.get());
+//        if (!studentResp.isPresent()) return ResponseEntity.notFound().build();
+        if(studentResp == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(studentResp);
     }
 
     @GetMapping("/getAll")
